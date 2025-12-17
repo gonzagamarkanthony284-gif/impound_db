@@ -84,7 +84,7 @@ public class DatabaseHandler {
                 del.setInt(1, id);
                 del.executeUpdate();
 
-                return String.format("--- OFFICIAL RECEIPT ---\nPlate: %s\nOwner: %s\nTotal Paid: ₱%.2f", plate, owner,
+                return "--- OFFICIAL RECEIPT ---\nPlate: %s\nOwner: %s\nTotal Paid: ₱%.2f".formatted(plate, owner,
                         total);
             }
         } catch (SQLException e) {

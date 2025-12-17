@@ -19,7 +19,7 @@ public abstract class Vehicle {
 
     // Concrete method - shared by all vehicles
     public String getVehicleInfo() {
-        return String.format("Plate: %s | Owner: %s | Type: %s",
+        return "Plate: %s | Owner: %s | Type: %s".formatted(
                 plateNumber, ownerName, vehicleType);
     }
 
@@ -56,7 +56,7 @@ public abstract class Vehicle {
     // toString for easy display
     @Override
     public String toString() {
-        return String.format("%s - Plate: %s, Owner: %s",
+        return "%s - Plate: %s, Owner: %s".formatted(
                 vehicleType, plateNumber, ownerName);
     }
 }
