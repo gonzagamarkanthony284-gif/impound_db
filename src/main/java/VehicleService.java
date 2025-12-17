@@ -75,16 +75,18 @@ public class VehicleService {
         }
 
         // Generate receipt
-        String receipt = String.format(
-                "=== OFFICIAL RECEIPT ===\n" +
-                        "Vehicle ID: %d\n" +
-                        "Type: %s\n" +
-                        "Days Held: %d\n" +
-                        "Base Fine: ₱%.2f\n" +
-                        "Daily Fee: ₱%.2f × %d days\n" +
-                        "=======================\n" +
-                        "TOTAL: ₱%.2f\n" +
-                        "=======================",
+        String receipt = (
+                """
+                === OFFICIAL RECEIPT ===
+                Vehicle ID: %d
+                Type: %s
+                Days Held: %d
+                Base Fine: ₱%.2f
+                Daily Fee: ₱%.2f × %d days
+                =======================
+                TOTAL: ₱%.2f
+                =======================\
+                """).formatted(
                 vehicleId, vehicleType, daysHeld, baseFine, dailyFee, daysHeld, totalBill);
 
         return new ReleaseCalculation(vehicleId, daysHeld, baseFine, totalBill, receipt);
